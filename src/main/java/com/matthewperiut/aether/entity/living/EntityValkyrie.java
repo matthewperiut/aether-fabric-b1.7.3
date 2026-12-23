@@ -11,7 +11,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.pathing.Path;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -25,7 +24,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 import static com.matthewperiut.aether.util.ChatUtil.chatLine;
 
 public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity, MobSpawnDataProvider {
@@ -631,6 +630,6 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Valkyrie");
+        return NAMESPACE.id("Valkyrie");
     }
 }

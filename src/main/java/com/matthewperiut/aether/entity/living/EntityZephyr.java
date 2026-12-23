@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityZephyr extends FlyingEntity implements Monster, MobSpawnDataProvider {
     private long checkTime;
@@ -210,6 +210,6 @@ public class EntityZephyr extends FlyingEntity implements Monster, MobSpawnDataP
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Zephyr");
+        return NAMESPACE.id("Zephyr");
     }
 }

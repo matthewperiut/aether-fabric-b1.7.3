@@ -18,7 +18,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityCockatrice extends MonsterEntity implements MobSpawnDataProvider {
     public float field_752_b;
@@ -271,6 +271,6 @@ public class EntityCockatrice extends MonsterEntity implements MobSpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Cockatrice");
+        return NAMESPACE.id("Cockatrice");
     }
 }

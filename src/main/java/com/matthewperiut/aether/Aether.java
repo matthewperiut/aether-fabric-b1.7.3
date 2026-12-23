@@ -2,11 +2,13 @@ package com.matthewperiut.aether;
 
 import com.matthewperiut.aether.network.AerbunnyJumpPacket;
 import com.matthewperiut.aether.network.MountInputPacket;
-import com.matthewperiut.aether.optional.AetherRetroCommandsSupport;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
+import net.modificationstation.stationapi.api.util.Namespace;
 
 public class Aether implements ModInitializer {
+    @SuppressWarnings("UnstableApiUsage")
+    public static final Namespace NAMESPACE = Namespace.resolve();
 
     public static boolean OLDSTAPI = false;
 

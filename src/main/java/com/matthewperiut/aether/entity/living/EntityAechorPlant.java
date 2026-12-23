@@ -17,7 +17,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityAechorPlant extends EntityAetherAnimal implements MobSpawnDataProvider {
     public LivingEntity target;
@@ -248,6 +248,6 @@ public class EntityAechorPlant extends EntityAetherAnimal implements MobSpawnDat
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("AechorPlant");
+        return NAMESPACE.id("AechorPlant");
     }
 }

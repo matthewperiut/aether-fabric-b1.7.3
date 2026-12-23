@@ -10,16 +10,15 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.chunk.ChunkSource;
 import net.minecraft.world.dimension.Dimension;
 import net.modificationstation.stationapi.api.client.world.dimension.TravelMessageProvider;
-import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.gen.dim.AetherDimensions.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 import static net.modificationstation.stationapi.api.util.math.MathHelper.lerp;
 
 @EnvironmentInterface(value = EnvType.CLIENT, itf = TravelMessageProvider.class)
 public class AetherDimension extends Dimension implements TravelMessageProvider {
     public static final String
-            ENTERING_MESSAGE = "gui." + Identifier.of(MOD_ID, "ascending"),
-            LEAVING_MESSAGE = "gui." + Identifier.of(MOD_ID, "descending");
+            ENTERING_MESSAGE = "gui." + NAMESPACE.id("ascending"),
+            LEAVING_MESSAGE = "gui." + NAMESPACE.id("descending");
 
     private final float[] colours = new float[4];
 

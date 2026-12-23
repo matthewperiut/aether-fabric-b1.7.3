@@ -13,14 +13,14 @@ import net.modificationstation.stationapi.api.registry.MessageListenerRegistry;
 import net.modificationstation.stationapi.api.registry.Registry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 /**
  * Syncs rider input (forward, strafe, jump) from client to server for Aether mounts.
  * Called every client tick when the player is riding a MountInput entity.
  */
 public class MountInputPacket {
-    public static final Identifier ID = MOD_ID.id("mount_input");
+    public static final Identifier ID = NAMESPACE.id("mount_input");
 
     public static void register() {
         Registry.register(MessageListenerRegistry.INSTANCE, ID, MountInputPacket::handle);

@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityAerwhale extends FlyingEntity implements Monster, MobSpawnDataProvider {
     private final long checkTimeInterval = 3000L;
@@ -255,6 +255,6 @@ public class EntityAerwhale extends FlyingEntity implements Monster, MobSpawnDat
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Aerwhale");
+        return NAMESPACE.id("Aerwhale");
     }
 }

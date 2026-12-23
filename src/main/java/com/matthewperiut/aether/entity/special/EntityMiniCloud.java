@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityMiniCloud extends FlyingEntity implements MobSpawnDataProvider {
     public int shotTimer;
@@ -179,6 +179,6 @@ public class EntityMiniCloud extends FlyingEntity implements MobSpawnDataProvide
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("MiniCloud");
+        return NAMESPACE.id("MiniCloud");
     }
 }

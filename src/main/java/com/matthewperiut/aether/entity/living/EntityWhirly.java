@@ -15,7 +15,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityWhirly extends EntityAetherAnimal implements MobSpawnDataProvider {
     public int entcount = 0;
@@ -223,6 +223,6 @@ public class EntityWhirly extends EntityAetherAnimal implements MobSpawnDataProv
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Whirlwind");
+        return NAMESPACE.id("Whirlwind");
     }
 }

@@ -7,14 +7,14 @@ import net.modificationstation.stationapi.api.registry.MessageListenerRegistry;
 import net.modificationstation.stationapi.api.registry.Registry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 /**
  * Syncs player jumping state to server for Aerbunny slow-fall mechanic.
  * The Aerbunny rides the player, so we need the player's jump input on the server.
  */
 public class AerbunnyJumpPacket {
-    public static final Identifier ID = MOD_ID.id("aerbunny_jump");
+    public static final Identifier ID = NAMESPACE.id("aerbunny_jump");
 
     public static void register() {
         Registry.register(MessageListenerRegistry.INSTANCE, ID, AerbunnyJumpPacket::handle);

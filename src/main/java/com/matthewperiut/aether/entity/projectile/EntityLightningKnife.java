@@ -19,7 +19,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.item.AetherItems.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityLightningKnife extends Entity implements EntitySpawnDataProvider {
@@ -275,6 +275,6 @@ public class EntityLightningKnife extends Entity implements EntitySpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("LightningKnife");
+        return NAMESPACE.id("LightningKnife");
     }
 }

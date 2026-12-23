@@ -10,7 +10,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityAetherLightning extends LightningEntity implements EntitySpawnDataProvider {
     public EntityAetherLightning(World var1) {
@@ -48,6 +48,6 @@ public class EntityAetherLightning extends LightningEntity implements EntitySpaw
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("AetherLightning");
+        return NAMESPACE.id("AetherLightning");
     }
 }

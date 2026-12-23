@@ -23,7 +23,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 import static com.matthewperiut.aether.util.ChatUtil.chatLine;
 
 public class EntityFireMonster extends FlyingEntity implements BossLivingEntity, MobSpawnDataProvider {
@@ -527,6 +527,6 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FireMonster");
+        return NAMESPACE.id("FireMonster");
     }
 }

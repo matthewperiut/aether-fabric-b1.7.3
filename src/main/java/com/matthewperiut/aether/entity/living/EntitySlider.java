@@ -11,7 +11,6 @@ import net.minecraft.entity.FlyingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolItem;
 import net.minecraft.nbt.NbtCompound;
@@ -23,7 +22,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 import static com.matthewperiut.aether.util.ChatUtil.chatLine;
 
 public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobSpawnDataProvider {
@@ -607,7 +606,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Slider");
+        return NAMESPACE.id("Slider");
     }
 
     @Override

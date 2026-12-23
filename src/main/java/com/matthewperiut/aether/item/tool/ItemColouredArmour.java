@@ -5,7 +5,7 @@ import net.modificationstation.stationapi.api.client.item.ArmorTextureProvider;
 import net.modificationstation.stationapi.api.template.item.TemplateArmorItem;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.item.AetherItems.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class ItemColouredArmour extends TemplateArmorItem implements ArmorTextureProvider {
     private final int color;
@@ -24,6 +24,6 @@ public class ItemColouredArmour extends TemplateArmorItem implements ArmorTextur
 
     @Override
     public Identifier getTexture(ArmorItem armorItem) {
-        return Identifier.of(MOD_ID, name);
+        return NAMESPACE.id(name);
     }
 }

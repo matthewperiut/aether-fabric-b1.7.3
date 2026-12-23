@@ -7,11 +7,11 @@ import net.modificationstation.stationapi.api.client.gui.screen.achievement.Achi
 
 import java.util.Random;
 
-import static com.matthewperiut.aether.achievement.AetherAchievements.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class AetherACPage extends AchievementPage {
     public AetherACPage() {
-        super(MOD_ID, "Aether");
+        super(NAMESPACE, "Aether");
     }
 
     public static void register(net.minecraft.achievement.Achievement... achievements) {

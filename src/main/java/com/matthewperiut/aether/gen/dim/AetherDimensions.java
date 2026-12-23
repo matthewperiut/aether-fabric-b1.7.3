@@ -11,15 +11,15 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 
+import static com.matthewperiut.aether.Aether.NAMESPACE;
+
 @Entrypoint(eventBus = @EventBusPolicy(registerInstance = false))
 public class AetherDimensions {
-    @Entrypoint.Namespace
-    public static Namespace MOD_ID = Null.get();
     public static Identifier THE_AETHER;
 
     @EventListener
     public static void registerDimensions(DimensionRegistryEvent event) {
         DimensionRegistry r = event.registry;
-        r.register(THE_AETHER = Identifier.of(MOD_ID, "the_aether"), new DimensionContainer<Dimension>(AetherDimension::new));
+        r.register(THE_AETHER = Identifier.of(NAMESPACE, "the_aether"), new DimensionContainer<Dimension>(AetherDimension::new));
     }
 }

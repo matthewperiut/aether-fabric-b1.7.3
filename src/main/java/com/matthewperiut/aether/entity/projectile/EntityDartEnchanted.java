@@ -8,7 +8,7 @@ import net.modificationstation.stationapi.api.server.entity.HasTrackingParameter
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityDartEnchanted extends EntityDartGolden {
@@ -35,6 +35,6 @@ public class EntityDartEnchanted extends EntityDartGolden {
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("EnchantedDart");
+        return NAMESPACE.id("EnchantedDart");
     }
 }

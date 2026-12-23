@@ -8,7 +8,7 @@ import paulevs.bhcreative.api.CreativeTab;
 import paulevs.bhcreative.api.SimpleTab;
 import paulevs.bhcreative.registry.TabRegistryEvent;
 
-import static com.matthewperiut.aether.item.AetherItems.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class AetherCreativeListener {
     public static CreativeTab aetherBlocks;
@@ -16,7 +16,7 @@ public class AetherCreativeListener {
 
     @EventListener
     public void onTabInit(TabRegistryEvent event) {
-        aetherBlocks = new SimpleTab(MOD_ID.id("aetherBlocks"), new ItemStack(AetherBlocks.Grass)); // Making tab
+        aetherBlocks = new SimpleTab(NAMESPACE.id("aetherBlocks"), new ItemStack(AetherBlocks.Grass)); // Making tab
         event.register(aetherBlocks);
         aetherBlocks.addItem(new ItemStack(AetherBlocks.Portal));
         aetherBlocks.addItem(new ItemStack(AetherBlocks.Dirt));
@@ -69,7 +69,7 @@ public class AetherCreativeListener {
         aetherBlocks.addItem(new ItemStack(AetherBlocks.QuicksoilGlass));
         aetherBlocks.addItem(new ItemStack(AetherBlocks.Freezer));
 
-        aetherItems = new SimpleTab(MOD_ID.id("aetherItems"), new ItemStack(AetherItems.GoldenFeather)); // Making tab
+        aetherItems = new SimpleTab(NAMESPACE.id("aetherItems"), new ItemStack(AetherItems.GoldenFeather)); // Making tab
         event.register(aetherItems);
         aetherItems.addItem(new ItemStack(AetherItems.VictoryMedal));
         aetherItems.addItem(new ItemStack(AetherItems.Key, 1, 0));

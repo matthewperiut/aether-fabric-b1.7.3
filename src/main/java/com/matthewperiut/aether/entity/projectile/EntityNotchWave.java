@@ -19,7 +19,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityNotchWave extends Entity implements EntitySpawnDataProvider {
@@ -260,6 +260,6 @@ public class EntityNotchWave extends Entity implements EntitySpawnDataProvider {
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("NotchWave");
+        return NAMESPACE.id("NotchWave");
     }
 }

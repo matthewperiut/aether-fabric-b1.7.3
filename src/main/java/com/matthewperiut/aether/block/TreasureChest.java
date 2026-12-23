@@ -15,7 +15,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
-import static com.matthewperiut.aether.blockentity.AetherBlockEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class TreasureChest extends TemplateChestBlock {
     public static int sideTexture;
@@ -226,7 +226,7 @@ public class TreasureChest extends TemplateChestBlock {
         BlockEntity tileEntity = level.getBlockEntity(x, y, z);
         if (tileEntity instanceof BlockEntityTreasureChest treasureChest) {
             if (meta == 5) {
-                GuiHelper.openGUI(player, MOD_ID.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
                 return true;
             }
             if (meta > 1 && !level.isRemote) {
@@ -234,7 +234,7 @@ public class TreasureChest extends TemplateChestBlock {
                 level.setBlockMeta(x, y, z, 1);
             }
             if (meta == 0) {
-                GuiHelper.openGUI(player, MOD_ID.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
                 return true;
             }
             if (level.isRemote) {

@@ -5,7 +5,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityFireMinion extends MonsterEntity implements MobSpawnDataProvider {
     public EntityFireMinion(World world) {
@@ -35,6 +35,6 @@ public class EntityFireMinion extends MonsterEntity implements MobSpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FireMinion");
+        return NAMESPACE.id("FireMinion");
     }
 }

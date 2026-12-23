@@ -13,24 +13,20 @@ import net.minecraft.inventory.Inventory;
 import net.modificationstation.stationapi.api.client.gui.screen.GuiHandler;
 import net.modificationstation.stationapi.api.client.registry.GuiHandlerRegistry;
 import net.modificationstation.stationapi.api.event.registry.GuiHandlerRegistryEvent;
-import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.registry.Registry;
-import net.modificationstation.stationapi.api.util.Identifier;
-import net.modificationstation.stationapi.api.util.Namespace;
-import net.modificationstation.stationapi.api.util.Null;
+
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class AetherGuis {
-    @Entrypoint.Namespace
-    public static Namespace MOD_ID = Null.get();
 
     @Environment(EnvType.CLIENT)
     @EventListener
     public void registerGuiHandlers(GuiHandlerRegistryEvent event) {
         GuiHandlerRegistry registry = event.registry;
-        Registry.register(registry, Identifier.of(MOD_ID, "treasure_chest"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openTreasureChest, BlockEntityTreasureChest::new));
-        Registry.register(registry, Identifier.of(MOD_ID, "freezer"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openFreezer, BlockEntityFreezer::new));
-        Registry.register(registry, Identifier.of(MOD_ID, "enchanter"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openEnchanter, BlockEntityEnchanter::new));
-        Registry.register(registry, Identifier.of(MOD_ID, "incubator"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openIncubator, BlockEntityIncubator::new));
+        Registry.register(registry, NAMESPACE.id("treasure_chest"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openTreasureChest, BlockEntityTreasureChest::new));
+        Registry.register(registry, NAMESPACE.id("freezer"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openFreezer, BlockEntityFreezer::new));
+        Registry.register(registry, NAMESPACE.id("enchanter"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openEnchanter, BlockEntityEnchanter::new));
+        Registry.register(registry, NAMESPACE.id("incubator"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openIncubator, BlockEntityIncubator::new));
     }
 
     @Environment(EnvType.CLIENT)

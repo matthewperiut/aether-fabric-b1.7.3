@@ -10,15 +10,15 @@ import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 
+import static com.matthewperiut.aether.Aether.NAMESPACE;
+
 public class AetherBlockEntities {
-    @Entrypoint.Namespace
-    public static Namespace MOD_ID = Null.get();
 
     @EventListener
     public void registerTileEntities(BlockEntityRegisterEvent event) {
-        event.register(MOD_ID.id("treasure_chest").toString(), BlockEntityTreasureChest.class);
-        event.register(MOD_ID.id("freezer").toString(), BlockEntityFreezer.class);
-        event.register(MOD_ID.id("enchanter").toString(), BlockEntityEnchanter.class);
-        event.register(MOD_ID.id("incubator").toString(), BlockEntityIncubator.class);
+        event.register(NAMESPACE.id("treasure_chest").toString(), BlockEntityTreasureChest.class);
+        event.register(NAMESPACE.id("freezer").toString(), BlockEntityFreezer.class);
+        event.register(NAMESPACE.id("enchanter").toString(), BlockEntityEnchanter.class);
+        event.register(NAMESPACE.id("incubator").toString(), BlockEntityIncubator.class);
     }
 }

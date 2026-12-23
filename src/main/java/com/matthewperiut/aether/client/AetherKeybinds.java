@@ -15,7 +15,7 @@ import org.lwjgl.input.Keyboard;
 import java.util.List;
 import java.util.OptionalInt;
 
-import static com.matthewperiut.aether.gen.dim.AetherDimensions.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class AetherKeybinds {
     public static KeyBinding keyGainLore;
@@ -32,7 +32,7 @@ public class AetherKeybinds {
             if(Keyboard.getEventKeyState()){
                 if (Keyboard.isKeyDown(keyGainLore.code)) {
                     Minecraft mc = ((Minecraft) FabricLoader.getInstance().getGameInstance());
-                    @NotNull OptionalInt dimensionId = DimensionRegistry.INSTANCE.getLegacyId(MOD_ID.id("the_aether"));
+                    @NotNull OptionalInt dimensionId = DimensionRegistry.INSTANCE.getLegacyId(NAMESPACE.id("the_aether"));
                     ItemStack book = null;
                     if (dimensionId.isPresent()) {
                         if (mc.player.dimensionId == dimensionId.getAsInt()) {

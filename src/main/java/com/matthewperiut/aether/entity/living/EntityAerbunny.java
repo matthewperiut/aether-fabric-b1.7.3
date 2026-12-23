@@ -20,7 +20,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityAerbunny extends EntityAetherAnimal implements MobSpawnDataProvider {
     public int age;
@@ -404,6 +404,6 @@ public class EntityAerbunny extends EntityAetherAnimal implements MobSpawnDataPr
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Aerbunny");
+        return NAMESPACE.id("Aerbunny");
     }
 }

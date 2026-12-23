@@ -17,7 +17,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
-import static com.matthewperiut.aether.blockentity.AetherBlockEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class Incubator extends TemplateBlockWithEntity {
     public static int sideTexture;
@@ -80,7 +80,7 @@ public class Incubator extends TemplateBlockWithEntity {
             return true;
         } else {
             BlockEntityIncubator tileentityIncubator = (BlockEntityIncubator) world.getBlockEntity(i, j, k);
-            GuiHelper.openGUI(player, MOD_ID.id("incubator"), tileentityIncubator, new ContainerIncubator(player.inventory, tileentityIncubator));
+            GuiHelper.openGUI(player, NAMESPACE.id("incubator"), tileentityIncubator, new ContainerIncubator(player.inventory, tileentityIncubator));
             return true;
         }
     }

@@ -3,7 +3,6 @@ package com.matthewperiut.aether.entity.living;
 import com.matthewperiut.aether.block.UtilSkyroot;
 import com.matthewperiut.aether.item.AetherItems;
 import com.matthewperiut.aether.mixin.access.EntityAccessor;
-import com.matthewperiut.aether.mixin.access.LivingEntityAccessor;
 import com.matthewperiut.aether.util.MoaColor;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -17,7 +16,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import com.matthewperiut.aether.entity.MountInput;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntityMoa extends EntityAetherAnimal implements MobSpawnDataProvider, MountInput {
     private float mountForward;
@@ -370,6 +369,6 @@ public class EntityMoa extends EntityAetherAnimal implements MobSpawnDataProvide
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Moa");
+        return NAMESPACE.id("Moa");
     }
 }

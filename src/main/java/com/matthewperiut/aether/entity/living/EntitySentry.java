@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 public class EntitySentry extends EntityDungeonMob implements MobSpawnDataProvider {
     private static final int TRACKED_ACTIVE = 16;
@@ -259,6 +259,6 @@ public class EntitySentry extends EntityDungeonMob implements MobSpawnDataProvid
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Sentry");
+        return NAMESPACE.id("Sentry");
     }
 }
