@@ -89,9 +89,6 @@ public class AetherEntities {
         Registry.register(event.registry, MOD_ID.id("FireMonster"), EntityFireMonster::new);
         Registry.register(event.registry, MOD_ID.id("FireMinion"), EntityFireMinion::new);
 
-        if (FabricLoader.getInstance().isModLoaded("spc")) {
-            AetherRetroCommandsSupport.init();
-        }
     }
 
     @EventListener
