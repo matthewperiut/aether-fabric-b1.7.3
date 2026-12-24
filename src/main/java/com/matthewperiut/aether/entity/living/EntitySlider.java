@@ -162,8 +162,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
         if (!this.world.isRemote) {
             // Server-side AI
             if (this.awake) {
-                if (this.target != null && this.target instanceof LivingEntity) {
-                    LivingEntity e1 = (LivingEntity) this.target;
+                if (this.target != null && this.target instanceof LivingEntity e1) {
                     if (e1.health <= 0) {
                         this.awake = false;
                         setBoss(false);
@@ -268,37 +267,37 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
                         this.velocityY = 0.0;
                         this.velocityZ = 0.0;
                         if (this.direction == 0) {
-                            this.velocityY = (double) this.speedy;
+                            this.velocityY = this.speedy;
                             if (this.boundingBox.minY > this.target.boundingBox.minY + 0.35) {
                                 this.stop();
                                 this.moveTimer = 8;
                             }
                         } else if (this.direction == 1) {
-                            this.velocityY = (double) (-this.speedy);
+                            this.velocityY = -this.speedy;
                             if (this.boundingBox.minY < this.target.boundingBox.minY - 0.25) {
                                 this.stop();
                                 this.moveTimer = 8;
                             }
                         } else if (this.direction == 2) {
-                            this.velocityX = (double) this.speedy;
+                            this.velocityX = this.speedy;
                             if (this.x > this.target.x + 0.125) {
                                 this.stop();
                                 this.moveTimer = 8;
                             }
                         } else if (this.direction == 3) {
-                            this.velocityX = (double) (-this.speedy);
+                            this.velocityX = -this.speedy;
                             if (this.x < this.target.x - 0.125) {
                                 this.stop();
                                 this.moveTimer = 8;
                             }
                         } else if (this.direction == 4) {
-                            this.velocityZ = (double) this.speedy;
+                            this.velocityZ = this.speedy;
                             if (this.z > this.target.z + 0.125) {
                                 this.stop();
                                 this.moveTimer = 8;
                             }
                         } else if (this.direction == 5) {
-                            this.velocityZ = (double) (-this.speedy);
+                            this.velocityZ = -this.speedy;
                             if (this.z < this.target.z - 0.125) {
                                 this.stop();
                                 this.moveTimer = 8;
@@ -358,7 +357,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
 
         for (int y = this.dungeonY + 1; y < this.dungeonY + 5; ++y) {
             for (int z = this.dungeonZ + 6; z < this.dungeonZ + 10; ++z) {
-                this.world.setBlockWithoutNotifyingNeighbors(x, y, z, 0);
+                this.world.setBlock(x, y, z, 0);
             }
         }
     }
@@ -366,10 +365,9 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
     public void onCollision(Entity entity) {
         if (this.awake && this.gotMovement) {
             boolean flag = entity.damage(this, 6);
-            if (flag && entity instanceof LivingEntity) {
+            if (flag && entity instanceof LivingEntity ek) {
                 this.world.playSound(this, "aether:bosses.slider.slidercollide", 2.5F, 1.0F / (this.random.nextFloat() * 0.2F + 0.9F));
                 if (entity instanceof MobEntity || entity instanceof PlayerEntity) {
-                    LivingEntity ek = (LivingEntity) entity;
                     ek.velocityY += 0.35;
                     ek.velocityX *= 2.0;
                     ek.velocityZ *= 2.0;
@@ -407,18 +405,16 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
 
     private void chatItUp(String s) {
         if (this.chatTime <= 0) {
-            chatLine(s);
+            chatLine(s, this);
             this.chatTime = 60;
         }
     }
 
     public boolean damage(Entity e1, int i) {
-        if (e1 != null && e1 instanceof PlayerEntity) {
-            PlayerEntity p1 = (PlayerEntity) e1;
+        if (e1 instanceof PlayerEntity p1) {
             ItemStack stack = p1.getHand();
             if (stack != null && stack.getItem() != null) {
-                if (stack.getItem() instanceof ToolItem) {
-                    ToolItem tool = (ToolItem) stack.getItem();
+                if (stack.getItem() instanceof ToolItem tool) {
                     if (!tool.isSuitableFor(Block.STONE)) {
                         this.chatItUp("Hmm. Perhaps I need to attack it with a Pickaxe?");
                         return false;
@@ -441,10 +437,10 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
                                 if (!this.world.isRemote) {
                                     this.openDoor();
                                     this.unlockBlock(this.dungeonX, this.dungeonY, this.dungeonZ);
-                                    this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 7, this.dungeonY + 1, this.dungeonZ + 7, Block.TRAPDOOR.id, 3);
-                                    this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 8, this.dungeonY + 1, this.dungeonZ + 7, Block.TRAPDOOR.id, 2);
-                                    this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 7, this.dungeonY + 1, this.dungeonZ + 8, Block.TRAPDOOR.id, 3);
-                                    this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 8, this.dungeonY + 1, this.dungeonZ + 8, Block.TRAPDOOR.id, 2);
+                                    this.world.setBlock(this.dungeonX + 7, this.dungeonY + 1, this.dungeonZ + 7, Block.TRAPDOOR.id, 3);
+                                    this.world.setBlock(this.dungeonX + 8, this.dungeonY + 1, this.dungeonZ + 7, Block.TRAPDOOR.id, 2);
+                                    this.world.setBlock(this.dungeonX + 7, this.dungeonY + 1, this.dungeonZ + 8, Block.TRAPDOOR.id, 3);
+                                    this.world.setBlock(this.dungeonX + 8, this.dungeonY + 1, this.dungeonZ + 8, Block.TRAPDOOR.id, 2);
 
                                     List<PlayerEntity> playersNearby = world.collectEntitiesByClass(PlayerEntity.class, Box.create(this.x - areaOfEffect, this.y - areaOfEffect, z - areaOfEffect, this.x + areaOfEffect, this.y + areaOfEffect, z + areaOfEffect));
                                     for (PlayerEntity player : playersNearby) {
@@ -474,7 +470,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
                                         }
 
                                         for (int z = this.dungeonZ + 5; z < this.dungeonZ + 11; ++z) {
-                                            this.world.setBlockWithoutNotifyingNeighbors(x, y, z, AetherBlocks.LockedDungeonStone.id);
+                                            this.world.setBlock(x, y, z, AetherBlocks.LockedDungeonStone.id);
                                         }
 
                                         ++y;

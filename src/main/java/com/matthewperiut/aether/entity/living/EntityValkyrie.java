@@ -9,7 +9,6 @@ import com.matthewperiut.aether.util.NameGen;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.pathing.Path;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -55,6 +54,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         super(world);
         this.setBoundingBoxSpacing(0.8F, 1.6F);
         this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
+        setTextureState((byte) 0);
         this.teleTimer = this.random.nextInt(250);
         this.health = 50;
         this.movementSpeed = 0.5F;
@@ -69,15 +69,15 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         super(world);
         this.setBoundingBoxSpacing(0.8F, 1.6F);
         this.bossName = NameGen.gen();
-        this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
         if (flag) {
-            this.texture = "aether:stationapi/textures/mobs/valkyrie2.png";
             this.health = 500;
             this.boss = true;
+            this.texture = "aether:stationapi/textures/mobs/valkyrie2.png";
         } else {
             this.health = 50;
+            this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
         }
-
+        setTextureState((byte) (flag ? 1 : 0));
         this.teleTimer = this.random.nextInt(250);
         this.movementSpeed = 0.5F;
         this.timeLeft = 1200;
@@ -165,7 +165,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
             this.sinage -= 6.283186F;
         }
 
-        if (!this.otherDimension()) {
+        if (this.otherDimension()) {
             --this.timeLeft;
             if (this.timeLeft <= 0) {
                 this.dead = true;
@@ -175,7 +175,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
     }
 
     public boolean otherDimension() {
-        return true;
+        return false;
     }
 
     public void teleport(double x, double y, double z, int rad) {
@@ -185,9 +185,9 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         a *= this.random.nextInt(2) * 2 - 1;
         b *= this.random.nextInt(2) * 2 - 1;
         c *= this.random.nextInt(2) * 2 - 1;
-        x += (double) a;
-        y += (double) b;
-        z += (double) c;
+        x += a;
+        y += b;
+        z += c;
         int newX = (int) Math.floor(x - 0.5);
         int newY = (int) Math.floor(y - 0.5);
         int newZ = (int) Math.floor(z - 0.5);
@@ -218,7 +218,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
             this.jumping = false;
             this.pitch = 0.0F;
             this.yaw = 0.0F;
-            this.setPath((Path) null);
+            this.setPath(null);
             this.bodyYaw = this.random.nextFloat() * 360.0F;
             this.animateSpawn();
             this.teleTimer = this.random.nextInt(40);
@@ -284,7 +284,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
 
     private void chatItUp(String s) {
         if (this.chatTime <= 0) {
-            chatLine(s);
+            chatLine(s, this);
             this.chatTime = 60;
         }
     }
@@ -373,7 +373,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         int i = MathHelper.floor(this.x);
         int j = MathHelper.floor(this.boundingBox.minY);
         int k = MathHelper.floor(this.z);
-        return this.world.getBrightness(i, j, k) > 8 && this.world.canSpawnEntity(this.boundingBox) && this.world.getEntityCollisions(this, this.boundingBox).size() == 0 && !this.world.isBoxSubmergedInFluid(this.boundingBox);
+        return this.world.getBrightness(i, j, k) > 8 && this.world.canSpawnEntity(this.boundingBox) && this.world.getEntityCollisions(this, this.boundingBox).isEmpty() && !this.world.isBoxSubmergedInFluid(this.boundingBox);
     }
 
     public void writeNbt(NbtCompound nbttagcompound) {
@@ -387,7 +387,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         nbttagcompound.putInt("DungeonY", this.dungeonY);
         nbttagcompound.putInt("DungeonZ", this.dungeonZ);
         nbttagcompound.putInt("DungeonEntranceZ", this.dungeonEntranceZ);
-        nbttagcompound.put("SafePos", this.toNbtList(new double[]{this.safeX, this.safeY, this.safeZ}));
+        nbttagcompound.put("SafePos", this.toNbtList(this.safeX, this.safeY, this.safeZ));
         nbttagcompound.putBoolean("IsCurrentBoss", isBoss());
         if (isBoss()) {
             if (bossName != null) {
@@ -429,7 +429,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
     }
 
     protected Entity getTargetInRange() {
-        return !this.otherDimension() || this.world.difficulty > 0 && (!this.boss || this.duel) && this.angerLevel > 0 ? super.getTargetInRange() : null;
+        return this.otherDimension() || this.world.difficulty > 0 && (!this.boss || this.duel) && this.angerLevel > 0 ? super.getTargetInRange() : null;
     }
 
     public boolean damage(Entity entity, int i) {
@@ -509,8 +509,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
             this.attackCooldown = 20;
             this.swingArm();
             entity.damage(this, this.attackStrength);
-            if (entity != null && this.target != null && entity == this.target && entity instanceof LivingEntity) {
-                LivingEntity e1 = (LivingEntity) entity;
+            if (this.target != null && entity == this.target && entity instanceof LivingEntity e1) {
                 if (e1.health <= 0) {
                     this.target = null;
                     this.angerLevel = 0;
@@ -524,8 +523,7 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
                         setBoss(false);
                     } else if (pokey == 2) {
                         this.chatItUp("You want a medallion? Try being less pathetic.");
-                    } else if (pokey == 1 && e1 instanceof PlayerEntity) {
-                        PlayerEntity ep = (PlayerEntity) e1;
+                    } else if (pokey == 1 && e1 instanceof PlayerEntity ep) {
                         String s = ep.name;
                         this.chatItUp("Maybe some day, " + s + "... maybe some day.");
                     } else {
@@ -555,18 +553,18 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
 
     private void unlockDoor() {
         if (this.world.isRemote) return;
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX - 1, this.dungeonY, this.dungeonEntranceZ, 0);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX - 1, this.dungeonY, this.dungeonEntranceZ + 1, 0);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX - 1, this.dungeonY + 1, this.dungeonEntranceZ + 1, 0);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX - 1, this.dungeonY + 1, this.dungeonEntranceZ, 0);
+        this.world.setBlock(this.dungeonX - 1, this.dungeonY, this.dungeonEntranceZ, 0);
+        this.world.setBlock(this.dungeonX - 1, this.dungeonY, this.dungeonEntranceZ + 1, 0);
+        this.world.setBlock(this.dungeonX - 1, this.dungeonY + 1, this.dungeonEntranceZ + 1, 0);
+        this.world.setBlock(this.dungeonX - 1, this.dungeonY + 1, this.dungeonEntranceZ, 0);
     }
 
     private void unlockTreasure() {
         if (this.world.isRemote) return;
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 16, this.dungeonY + 1, this.dungeonZ + 9, Block.TRAPDOOR.id, 3);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 17, this.dungeonY + 1, this.dungeonZ + 9, Block.TRAPDOOR.id, 2);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 16, this.dungeonY + 1, this.dungeonZ + 10, Block.TRAPDOOR.id, 3);
-        this.world.setBlockWithoutNotifyingNeighbors(this.dungeonX + 17, this.dungeonY + 1, this.dungeonZ + 10, Block.TRAPDOOR.id, 2);
+        this.world.setBlock(this.dungeonX + 16, this.dungeonY + 1, this.dungeonZ + 9, Block.TRAPDOOR.id, 3);
+        this.world.setBlock(this.dungeonX + 17, this.dungeonY + 1, this.dungeonZ + 9, Block.TRAPDOOR.id, 2);
+        this.world.setBlock(this.dungeonX + 16, this.dungeonY + 1, this.dungeonZ + 10, Block.TRAPDOOR.id, 3);
+        this.world.setBlock(this.dungeonX + 17, this.dungeonY + 1, this.dungeonZ + 10, Block.TRAPDOOR.id, 2);
 
         List<PlayerEntity> playersNearby = world.collectEntitiesByClass(PlayerEntity.class, Box.create(this.x - areaOfEffect, this.y - areaOfEffect, z - areaOfEffect, this.x + areaOfEffect, this.y + areaOfEffect, z + areaOfEffect));
         for (PlayerEntity player : playersNearby) {

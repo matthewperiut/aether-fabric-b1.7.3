@@ -18,14 +18,17 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.server.entity.HasTrackingParameters;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
+import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
 import static com.matthewperiut.aether.Aether.NAMESPACE;
 import static com.matthewperiut.aether.util.ChatUtil.chatLine;
 
+@HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
 public class EntityFireMonster extends FlyingEntity implements BossLivingEntity, MobSpawnDataProvider {
     private static final int TRACKED_TEXTURE_STATE = 16;
     private static final int TRACKED_BOSS_HP = 30;
@@ -221,7 +224,7 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
                 this.velocityY = 0.0;
                 this.velocityZ = 0.0;
                 this.target = null;
-                chatLine("§cSuch is the fate of a being who opposes the might of the sun.");
+                chatLine("§cSuch is the fate of a being who opposes the might of the sun.", this);
                 this.setDoor(0);
                 setBoss(false);
                 this.gotTarget = false;
@@ -311,7 +314,7 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
         this.flameCount = nbttagcompound.getShort("FlameCount");
         this.ballCount = nbttagcompound.getShort("BallCount");
         this.chatLog = nbttagcompound.getShort("ChatLog");
-        this.rotary = (double) nbttagcompound.getFloat("Rotary");
+        this.rotary = nbttagcompound.getFloat("Rotary");
         this.gotTarget = nbttagcompound.getBoolean("GotTarget");
         this.speedness = 0.5 - (double) this.health / 70.0 * 0.2;
         if (nbttagcompound.getBoolean("IsCurrentBoss")) {
@@ -324,54 +327,54 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
     public boolean chatWithMe() {
         if (this.chatCount <= 0) {
             if (this.chatLog == 0) {
-                chatLine("§cYou are certainly a brave soul to have entered this chamber.");
+                chatLine("§cYou are certainly a brave soul to have entered this chamber.", this);
                 this.chatLog = 1;
                 this.chatCount = 100;
             } else if (this.chatLog == 1) {
-                chatLine("§cBegone human, you serve no purpose here.");
+                chatLine("§cBegone human, you serve no purpose here.", this);
                 this.chatLog = 2;
                 this.chatCount = 100;
             } else if (this.chatLog == 2) {
-                chatLine("§cYour presence annoys me. Do you not fear my burning aura?");
+                chatLine("§cYour presence annoys me. Do you not fear my burning aura?", this);
                 this.chatLog = 3;
                 this.chatCount = 100;
             } else if (this.chatLog == 3) {
-                chatLine("§cI have nothing to offer you, fool. Leave me at peace.");
+                chatLine("§cI have nothing to offer you, fool. Leave me at peace.", this);
                 this.chatLog = 4;
                 this.chatCount = 100;
             } else if (this.chatLog == 4) {
-                chatLine("§cPerhaps you are ignorant. Do you wish to know who I am?");
+                chatLine("§cPerhaps you are ignorant. Do you wish to know who I am?", this);
                 this.chatLog = 5;
                 this.chatCount = 100;
             } else if (this.chatLog == 5) {
-                chatLine("§cI am a sun spirit, embodiment of Aether's eternal daylight.");
-                chatLine("§cAs long as I am alive, the sun will never set on this world.");
+                chatLine("§cI am a sun spirit, embodiment of Aether's eternal daylight.", this);
+                chatLine("§cAs long as I am alive, the sun will never set on this world.", this);
                 this.chatLog = 6;
                 this.chatCount = 100;
             } else if (this.chatLog == 6) {
-                chatLine("§cMy body burns with the anger of a thousand beasts.");
-                chatLine("§cNo man, hero, or villain can harm me. You are no exception.");
+                chatLine("§cMy body burns with the anger of a thousand beasts.", this);
+                chatLine("§cNo man, hero, or villain can harm me. You are no exception.", this);
                 this.chatLog = 7;
                 this.chatCount = 100;
             } else if (this.chatLog == 7) {
-                chatLine("§cYou wish to challenge the might of the sun? You are mad.");
-                chatLine("§cDo not further insult me or you will feel my wrath.");
+                chatLine("§cYou wish to challenge the might of the sun? You are mad.", this);
+                chatLine("§cDo not further insult me or you will feel my wrath.", this);
                 this.chatLog = 8;
                 this.chatCount = 100;
             } else if (this.chatLog == 8) {
-                chatLine("§cThis is your final warning. Leave now, or prepare to burn.");
+                chatLine("§cThis is your final warning. Leave now, or prepare to burn.", this);
                 this.chatLog = 9;
                 this.chatCount = 100;
             } else {
                 if (this.chatLog == 9) {
-                    chatLine("§6As you wish, your death will be slow and agonizing.");
+                    chatLine("§6As you wish, your death will be slow and agonizing.", this);
                     this.chatLog = 10;
                     setBoss(true);
                     return true;
                 }
 
                 if (this.chatLog == 10 && this.target == null) {
-                    chatLine("§cDid your previous death not satisfy your curiosity, human?");
+                    chatLine("§cDid your previous death not satisfy your curiosity, human?", this);
                     this.chatLog = 9;
                     this.chatCount = 100;
                 }
@@ -381,6 +384,7 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
         return false;
     }
 
+    @Override
     public boolean interact(PlayerEntity ep) {
         if (this.chatWithMe()) {
             this.rotary = 57.295772552490234 * Math.atan2(this.x - ep.x, this.z - ep.z);
@@ -413,13 +417,11 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
                     EntityFireMinion minion = new EntityFireMinion(this.world);
                     minion.setPositionAndAnglesKeepPrevAngles(this.x, this.y, this.z, this.yaw, 0.0F);
                     this.world.spawnEntity(minion);
-                    this.world.spawnEntity(minion);
-                    this.world.spawnEntity(minion);
                 }
 
                 if (this.health <= 0) {
                     setBoss(false);
-                    chatLine("§bSuch bitter cold... is this the feeling... of pain?");
+                    chatLine("§bSuch bitter cold... is this the feeling... of pain?", this);
                     if (!this.world.isRemote) {
                         this.setDoor(0);
                         this.unlockTreasure();

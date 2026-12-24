@@ -7,22 +7,20 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.server.entity.EntitySpawnDataProvider;
 import net.modificationstation.stationapi.api.server.entity.HasTrackingParameters;
-import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
 import static com.matthewperiut.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
-public class EntityHomeShot extends FlyingEntity implements MobSpawnDataProvider {
+public class EntityHomeShot extends FlyingEntity implements EntitySpawnDataProvider {
     public float[] sinage;
     public LivingEntity target;
     public boolean firstRun;
     public int life;
     public int lifeSpan;
-    private static final double topSpeed = 0.125;
-    private static final float sponge = 57.295773F;
 
     public EntityHomeShot(World world) {
         super(world);
@@ -30,7 +28,6 @@ public class EntityHomeShot extends FlyingEntity implements MobSpawnDataProvider
         this.lifeSpan = 200;
         this.life = this.lifeSpan;
         this.setBoundingBoxSpacing(0.7F, 0.7F);
-        this.firstRun = true;
         this.sinage = new float[3];
         this.fireImmune = true;
 
@@ -38,24 +35,19 @@ public class EntityHomeShot extends FlyingEntity implements MobSpawnDataProvider
             this.sinage[i] = this.random.nextFloat() * 6.0F;
         }
 
+        this.firstRun = true;
+    }
+
+    public EntityHomeShot(World world, double x, double y, double z) {
+        this(world);
+        this.setPosition(x, y, z);
     }
 
     public EntityHomeShot(World world, double x, double y, double z, LivingEntity ep) {
-        super(world);
-        this.texture = "aether:stationapi/textures/mobs/electroball.png";
-        this.lifeSpan = 200;
-        this.life = this.lifeSpan;
-        this.setBoundingBoxSpacing(0.7F, 0.7F);
-        this.setPosition(x, y, z);
+        this(world, x, y, z);
         this.target = ep;
-        this.sinage = new float[3];
-        this.fireImmune = true;
-
-        for (int i = 0; i < 3; ++i) {
-            this.sinage[i] = this.random.nextFloat() * 6.0F;
-        }
-
     }
+
 
     public void tick() {
         super.tick();
@@ -127,20 +119,6 @@ public class EntityHomeShot extends FlyingEntity implements MobSpawnDataProvider
     public void readNbt(NbtCompound nbttagcompound) {
         super.readNbt(nbttagcompound);
         this.life = nbttagcompound.getShort("LifeLeft");
-    }
-
-    public void checkOverLimit() {
-        double a = this.target.x - this.x;
-        double b = this.target.y - this.y;
-        double c = this.target.z - this.z;
-        double d = Math.sqrt(a * a + b * b + c * c);
-        if (d > 0.125) {
-            double e = 0.125 / d;
-            this.velocityX *= e;
-            this.velocityY *= e;
-            this.velocityZ *= e;
-        }
-
     }
 
     public Entity findPlayerToAttack() {

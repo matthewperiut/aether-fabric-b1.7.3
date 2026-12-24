@@ -11,11 +11,15 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.server.entity.EntitySpawnDataProvider;
 import net.modificationstation.stationapi.api.server.entity.HasTrackingParameters;
+import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
+import static com.matthewperiut.aether.Aether.NAMESPACE;
+
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
-public class EntityFiroBall extends FlyingEntity {
+public class EntityFiroBall extends FlyingEntity implements EntitySpawnDataProvider {
     public float[] sinage;
     public double smotionX;
     public double smotionY;
@@ -25,8 +29,6 @@ public class EntityFiroBall extends FlyingEntity {
     public boolean frosty;
     public boolean smacked;
     public boolean fromCloud;
-    private static final double topSpeed = 0.125;
-    private static final float sponge = 57.295773F;
 
     public EntityFiroBall(World world) {
         super(world);
@@ -43,19 +45,8 @@ public class EntityFiroBall extends FlyingEntity {
     }
 
     public EntityFiroBall(World world, double x, double y, double z, boolean flag) {
-        super(world);
-        this.texture = "aether:stationapi/textures/mobs/firoball.png";
-        this.lifeSpan = 300;
-        this.life = this.lifeSpan;
-        this.setBoundingBoxSpacing(0.9F, 0.9F);
+        this(world);
         this.setPositionAndAngles(x, y, z, this.yaw, this.pitch);
-        this.sinage = new float[3];
-        this.fireImmune = true;
-
-        for (int i = 0; i < 3; ++i) {
-            this.sinage[i] = this.random.nextFloat() * 6.0F;
-        }
-
         this.smotionX = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
         this.smotionY = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
         this.smotionZ = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
@@ -74,30 +65,7 @@ public class EntityFiroBall extends FlyingEntity {
     }
 
     public EntityFiroBall(World world, double x, double y, double z, boolean flag, boolean flag2) {
-        super(world);
-        this.texture = "aether:stationapi/textures/firoball.png";
-        this.lifeSpan = 300;
-        this.life = this.lifeSpan;
-        this.setBoundingBoxSpacing(0.9F, 0.9F);
-        this.setPositionAndAngles(x, y, z, this.yaw, this.pitch);
-        this.sinage = new float[3];
-        this.fireImmune = true;
-
-        for (int i = 0; i < 3; ++i) {
-            this.sinage[i] = this.random.nextFloat() * 6.0F;
-        }
-
-        this.smotionX = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
-        this.smotionY = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
-        this.smotionZ = (0.2 + (double) this.random.nextFloat() * 0.15) * (this.random.nextInt(2) == 0 ? 1.0 : -1.0);
-        if (flag) {
-            this.frosty = true;
-            this.texture = "aether:stationapi/textures/mobs/iceyball.png";
-            this.smotionX /= 3.0;
-            this.smotionY = 0.0;
-            this.smotionZ /= 3.0;
-        }
-
+        this(world, x, y, z, flag);
         this.fromCloud = flag2;
     }
 
@@ -137,9 +105,9 @@ public class EntityFiroBall extends FlyingEntity {
         }
 
         for (int j = 0; j < 40; ++j) {
-            double a = (double) ((this.random.nextFloat() - 0.5F) * 0.5F);
-            double b = (double) ((this.random.nextFloat() - 0.5F) * 0.5F);
-            double c = (double) ((this.random.nextFloat() - 0.5F) * 0.5F);
+            double a = (this.random.nextFloat() - 0.5F) * 0.5F;
+            double b = (this.random.nextFloat() - 0.5F) * 0.5F;
+            double c = (this.random.nextFloat() - 0.5F) * 0.5F;
             if (this.frosty) {
                 a *= 0.5;
                 b *= 0.5;
@@ -202,7 +170,7 @@ public class EntityFiroBall extends FlyingEntity {
     public void writeNbt(NbtCompound nbttagcompound) {
         super.writeNbt(nbttagcompound);
         nbttagcompound.putShort("LifeLeft", (short) this.life);
-        nbttagcompound.put("SeriousKingVampire", this.toNbtList(new double[]{this.smotionX, this.smotionY, this.smotionZ}));
+        nbttagcompound.put("SeriousKingVampire", this.toNbtList(this.smotionX, this.smotionY, this.smotionZ));
         nbttagcompound.putBoolean("Frosty", this.frosty);
         nbttagcompound.putBoolean("FromCloud", this.fromCloud);
         nbttagcompound.putBoolean("Smacked", this.smacked);
@@ -219,15 +187,15 @@ public class EntityFiroBall extends FlyingEntity {
 
         this.smacked = nbttagcompound.getBoolean("Smacked");
         NbtList nbttaglist = nbttagcompound.getList("SeriousKingVampire");
-        this.smotionX = (double) ((float) ((NbtDouble) nbttaglist.get(0)).value);
-        this.smotionY = (double) ((float) ((NbtDouble) nbttaglist.get(1)).value);
-        this.smotionZ = (double) ((float) ((NbtDouble) nbttaglist.get(2)).value);
+        this.smotionX = (float) ((NbtDouble) nbttaglist.get(0)).value;
+        this.smotionY = (float) ((NbtDouble) nbttaglist.get(1)).value;
+        this.smotionZ = (float) ((NbtDouble) nbttaglist.get(2)).value;
     }
 
     public void onCollision(Entity entity) {
         super.onCollision(entity);
         boolean flag = false;
-        if (entity != null && entity instanceof LivingEntity && !(entity instanceof EntityFiroBall)) {
+        if (entity instanceof LivingEntity && !(entity instanceof EntityFiroBall)) {
             if (this.frosty && (!(entity instanceof EntityFireMonster) || this.smacked && !this.fromCloud) && !(entity instanceof EntityFireMinion)) {
                 flag = entity.damage(this, 5);
             } else if (!this.frosty && !(entity instanceof EntityFireMonster) && !(entity instanceof EntityFireMinion)) {
@@ -260,5 +228,10 @@ public class EntityFiroBall extends FlyingEntity {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public Identifier getHandlerIdentifier() {
+        return NAMESPACE.id("FiroBall");
     }
 }

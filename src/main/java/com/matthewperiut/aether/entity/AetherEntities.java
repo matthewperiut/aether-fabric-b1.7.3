@@ -95,5 +95,6 @@ public class AetherEntities {
         Registry.register(event.registry, NAMESPACE.id("FiroBall"), EntityFiroBall::new);
         Registry.register(event.registry, NAMESPACE.id("LightningKnife"), EntityLightningKnife::new);
         Registry.register(event.registry, NAMESPACE.id("NotchWave"), EntityNotchWave::new);
+        Registry.register(event.registry, NAMESPACE.id("HomeShot"), EntityHomeShot::new);
     }
 }

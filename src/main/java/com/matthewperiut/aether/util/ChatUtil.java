@@ -14,25 +14,22 @@ import net.modificationstation.stationapi.api.util.SideUtil;
 import java.util.List;
 
 public class ChatUtil {
-    public static void chatLine(String s) {
-        SideUtil.run(() -> chatLineClient(s), () -> chatLineServer(s));
+    public static int areaOfEffect = 50;
+    public static void chatLine(String s, Entity entity) {
+        SideUtil.run(() -> chatLineClient(s), () -> chatLineServer(s, entity));
     }
 
     @Environment(EnvType.CLIENT)
     public static void chatLineClient(String s) {
         Minecraft mc = ((Minecraft) FabricLoader.getInstance().getGameInstance());
-        mc.inGameHud.addChatMessage(s);
+        if (!mc.world.isRemote) mc.inGameHud.addChatMessage(s);
     }
 
     @Environment(EnvType.SERVER)
-    public static void chatLineServer(String s) {
-        int areaOfEffect = 50;
-        Minecraft mc = ((Minecraft) FabricLoader.getInstance().getGameInstance());
-        World world = mc.world;
-        Entity PlayerEntity = (Entity) mc.player;
-        List<PlayerEntity> playersNearby = world.collectEntitiesByClass(PlayerEntity.class, Box.create(PlayerEntity.x - areaOfEffect, PlayerEntity.y - areaOfEffect, PlayerEntity.z - 0.5 - areaOfEffect, PlayerEntity.x + areaOfEffect, PlayerEntity.y + areaOfEffect, PlayerEntity.z - 0.5 + areaOfEffect));
+    public static void chatLineServer(String s, Entity entity) {
+        List<PlayerEntity> playersNearby = entity.world.collectEntitiesByClass(PlayerEntity.class, Box.create(entity.x - areaOfEffect, entity.y - areaOfEffect, entity.z - areaOfEffect, entity.x + areaOfEffect, entity.y + areaOfEffect, entity.z + areaOfEffect));
         for (PlayerEntity player : playersNearby) {
-            ((ServerPlayerEntity) player).sendMessage(s);
+            player.sendMessage(s);
         }
     }
 }
