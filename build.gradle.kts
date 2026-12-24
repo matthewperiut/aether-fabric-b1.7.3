@@ -6,8 +6,8 @@ import java.net.URL
 
 plugins {
     id("maven-publish")
-    id("fabric-loom") version "1.16.3"
-    id("babric-loom-extension") version "1.16.+"
+    id("fabric-loom") version "1.17.20"
+    id("babric-loom-extension") version "1.17.4"
 }
 
 //noinspection GroovyUnusedAssignment
@@ -19,7 +19,9 @@ version = project.properties["mod_version"] as String
 group = project.properties["maven_group"] as String
 
 loom {
-//	accessWidenerPath = file("src/main/resources/examplemod.accesswidener")
+    if (project.hasProperty("accesswidener_name")) {
+        accessWidenerPath = file("src/main/resources/${project.properties["archives_base_name"]}.accesswidener")
+    }
 
     runs {
         // If you want to make a testmod for your mod, right click on src, and create a new folder with the same name as source() below.

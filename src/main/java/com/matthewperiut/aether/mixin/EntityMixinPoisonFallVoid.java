@@ -91,6 +91,6 @@ public abstract class EntityMixinPoisonFallVoid implements AetherPoison {
                 }
             }
         }
-        markDead();
+        instance.tickInVoid();
     }
 }
