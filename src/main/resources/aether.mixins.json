@@ -20,7 +20,6 @@
   "server": [
   ],
   "client": [
-    "client.BiomeMixin",
     "client.ClientPlayerMountMixin",
     "client.InGameHudMixinJumps",
     "client.InGameHudPoison",

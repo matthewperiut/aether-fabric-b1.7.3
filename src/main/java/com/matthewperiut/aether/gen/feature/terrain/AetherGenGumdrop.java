@@ -1,6 +1,7 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.terrain;
 
 import com.matthewperiut.aether.block.AetherBlocks;
+import com.matthewperiut.aether.gen.feature.dungeons.AetherGenDungeon;
 import net.minecraft.block.Block;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
@@ -107,7 +108,6 @@ public class AetherGenGumdrop extends Feature {
             this.func_100008_b(world, random, k4, j5, j6, MathHelper.floor((double) l / 3.0), true);
         }
 
-        boolean flag = false;
         (new AetherGenDungeon()).generate(world, random, i, j, k, j1);
         k3 = MathHelper.floor((double) l * 0.75);
 

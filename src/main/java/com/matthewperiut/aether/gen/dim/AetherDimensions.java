@@ -19,7 +19,6 @@ public class AetherDimensions {
 
     @EventListener
     public static void registerDimensions(DimensionRegistryEvent event) {
-        DimensionRegistry r = event.registry;
-        r.register(THE_AETHER = Identifier.of(NAMESPACE, "the_aether"), new DimensionContainer<Dimension>(AetherDimension::new));
+        event.registry.register(THE_AETHER = NAMESPACE.id("the_aether"), new DimensionContainer<Dimension>(AetherDimension::new));
     }
 }

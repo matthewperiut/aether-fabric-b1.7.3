@@ -1,4 +1,4 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.dungeons;
 
 import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.entity.living.EntitySlider;
@@ -18,9 +18,8 @@ public class AetherGenDungeonBronze extends AetherGenBuildings {
     private int numRooms;
     private int n;
     private boolean finished;
-    private boolean flat;
 
-    public AetherGenDungeonBronze(final int i, final int j, final int k, final int l, final int m, final int m1, final int o, final int o1, final int p, final boolean flag) {
+    public AetherGenDungeonBronze(final int i, final int j, final int k, final int l, final int m, final int m1, final int o, final int o1, final int p) {
         this.lockedBlockID1 = i;
         this.lockedBlockID2 = j;
         this.wallBlockID1 = k;
@@ -30,7 +29,6 @@ public class AetherGenDungeonBronze extends AetherGenBuildings {
         this.corridorBlockID2 = o;
         this.corridorMeta2 = o1;
         this.numRooms = p;
-        this.flat = flag;
         this.finished = false;
     }
 
@@ -89,18 +87,14 @@ public class AetherGenDungeonBronze extends AetherGenBuildings {
         int z = k;
         if (dir == 0) {
             x += 16;
-            z += 0;
         }
         if (dir == 1) {
-            x += 0;
             z += 16;
         }
         if (dir == 2) {
             x -= 16;
-            z += 0;
         }
         if (dir == 3) {
-            x += 0;
             z -= 16;
         }
         if (!this.isBoxSolid(world, x, y, z, 12, 8, 12)) {
@@ -219,7 +213,6 @@ public class AetherGenDungeonBronze extends AetherGenBuildings {
         }
         if (dir == 2) {
             x += 3;
-            z += 0;
             while (tunnelling) {
                 if (this.isBoxEmpty(world, x, y, z, 6, 8, 1) || j - z > 100) {
                     tunnelling = false;

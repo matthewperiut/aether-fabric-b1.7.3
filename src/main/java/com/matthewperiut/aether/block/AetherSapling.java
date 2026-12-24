@@ -1,7 +1,7 @@
 package com.matthewperiut.aether.block;
 
-import com.matthewperiut.aether.gen.feature.AetherGenGoldenOak;
-import com.matthewperiut.aether.gen.feature.AetherGenSkyroot;
+import com.matthewperiut.aether.gen.feature.terrain.AetherGenGoldenOak;
+import com.matthewperiut.aether.gen.feature.terrain.AetherGenSkyroot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

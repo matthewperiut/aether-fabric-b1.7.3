@@ -24,7 +24,7 @@
       "com.matthewperiut.aether.achievement.AetherAchievements",
       "com.matthewperiut.aether.blockentity.AetherBlockEntities",
       "com.matthewperiut.aether.gen.dim.AetherDimensions",
-      "com.matthewperiut.aether.gen.biome.AetherBiomes"
+      "com.matthewperiut.aether.gen.dim.AetherChunkListener"
     ],
     "stationapi:event_bus_client": [
       "com.matthewperiut.aether.client.texture.AetherTextures",

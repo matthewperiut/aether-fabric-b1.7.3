@@ -1,4 +1,4 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.terrain;
 
 import com.matthewperiut.aether.block.AetherBlocks;
 import net.minecraft.block.Block;

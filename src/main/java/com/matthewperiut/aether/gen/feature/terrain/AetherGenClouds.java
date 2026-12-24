@@ -1,4 +1,4 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.terrain;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.Feature;
@@ -17,21 +17,13 @@ public class AetherGenClouds extends Feature {
         this.flat = flag;
     }
 
-    public boolean generate(World world, Random random, int i, int j, int k) {
-        int x = i;
-        int y = j;
-        int z = k;
-        int xTendency = random.nextInt(3) - 1;
-        int zTendency = random.nextInt(3) - 1;
-
+    public boolean generate(World world, Random random, int x, int y, int z) {
         for (int n = 0; n < this.numberOfBlocks; ++n) {
-            x += random.nextInt(3) - 1 + xTendency;
+            x += random.nextInt(3) - 1 + random.nextInt(3) - 1;
             if (random.nextBoolean() && !this.flat || this.flat && random.nextInt(10) == 0) {
                 y += random.nextInt(3) - 1;
             }
-
-            z += random.nextInt(3) - 1 + zTendency;
-
+            z += random.nextInt(3) - 1 + random.nextInt(3) - 1;
             for (int x1 = x; x1 < x + random.nextInt(4) + 3 * (this.flat ? 3 : 1); ++x1) {
                 for (int y1 = y; y1 < y + random.nextInt(1) + 2; ++y1) {
                     for (int z1 = z; z1 < z + random.nextInt(4) + 3 * (this.flat ? 3 : 1); ++z1) {

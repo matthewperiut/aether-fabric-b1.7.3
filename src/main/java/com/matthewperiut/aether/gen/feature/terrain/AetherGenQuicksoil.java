@@ -1,4 +1,4 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.terrain;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.Feature;

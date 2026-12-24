@@ -1,7 +1,8 @@
-package com.matthewperiut.aether.gen.feature;
+package com.matthewperiut.aether.gen.feature.dungeons;
 
 import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.entity.living.EntityValkyrie;
+import com.matthewperiut.aether.gen.feature.terrain.AetherGenClouds;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 

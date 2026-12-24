@@ -3,6 +3,7 @@ package com.matthewperiut.aether.block;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.modificationstation.stationapi.api.bonemeal.BonemealAPI;
 import net.modificationstation.stationapi.api.event.registry.BlockRegistryEvent;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
 
@@ -95,6 +96,9 @@ public class AetherBlocks {
         Chest = (new AetherChest(NAMESPACE.id("aether_chest")).setHardness(2.5f).setSoundGroup(Block.WOOD_SOUND_GROUP).ignoreMetaUpdates());
         ChestMimic = (new MimicBlock(NAMESPACE.id("mimic"))).setHardness(2.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         Bed = (new AetherBed(NAMESPACE.id("aether_bed"))).setHardness(0.2F).disableTrackingStatistics().ignoreMetaUpdates();
+
+        BonemealAPI.addPlant(Grass.getDefaultState(), WhiteFlower.getDefaultState(), 1);
+        BonemealAPI.addPlant(Grass.getDefaultState(), PurpleFlower.getDefaultState(), 1);
     }
 }
 
