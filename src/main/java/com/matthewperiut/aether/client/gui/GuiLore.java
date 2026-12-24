@@ -365,10 +365,12 @@ public class GuiLore extends HandledScreen {
                     this.textRenderer.draw(lore.line4, 134, 58, 4210752);
                     this.textRenderer.draw(lore.line5, 134, 68, 4210752);
                     this.textRenderer.draw(lore.line6, 134, 78, 4210752);
-                    AetherAchievements.giveAchievement(AetherAchievements.lore, minecraft.player);
-                    if (item.itemId == AetherItems.LoreBook.id) {
-                        AetherAchievements.giveAchievement(AetherAchievements.loreception, minecraft.player);
-                        break;
+                    if (!(minecraft.player.world.isRemote)) {
+                        AetherAchievements.giveAchievement(AetherAchievements.lore, minecraft.player);
+                        if (item.itemId == AetherItems.LoreBook.id) {
+                            AetherAchievements.giveAchievement(AetherAchievements.loreception, minecraft.player);
+                            break;
+                        }
                     }
                     break;
                 }

@@ -20,7 +20,7 @@ group = project.properties["maven_group"] as String
 
 loom {
     if (project.hasProperty("accesswidener_name")) {
-        accessWidenerPath = file("src/main/resources/${project.properties["archives_base_name"]}.accesswidener")
+        accessWidenerPath = file("src/main/resources/${project.properties["archives_base_name"]}.accessWidener")
     }
 
     runs {

@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "AbstractBlockStateMixinZaniteAccessories",
-    "CraftingResultSlotMixin",
     "EntityMixinPoisonFallVoid",
     "LivingEntityMixin",
     "PlayerMixin",
@@ -22,12 +21,10 @@
   ],
   "client": [
     "client.BiomeMixin",
-    "client.ClientPlayHandlerMixin",
     "client.ClientPlayerMountMixin",
     "client.InGameHudMixinJumps",
     "client.InGameHudPoison",
-    "client.WorldEventRendererMixin",
-    "client.EntityMixinJitterFix"
+    "client.WorldEventRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
