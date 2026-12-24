@@ -79,9 +79,9 @@ public class AetherBlocks {
         AmbrosiumTorch = (new AmbrosiumTorch(NAMESPACE.id("ambrosium_torch"))).setLuminance(0.9375F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         BurntTorch = (new BurntTorch(NAMESPACE.id("burnt_torch"))).setSoundGroup(Block.WOOD_SOUND_GROUP);
         ZaniteOre = (new ZaniteOre(NAMESPACE.id("zanite_ore"))).setHardness(3.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
-        ZaniteBlock = (new ZaniteBlock(NAMESPACE.id("zanite_block"), Block.IRON_BLOCK.textureId)).setHardness(3.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
+        ZaniteBlock = (new TemplateBlock(NAMESPACE.id("zanite_block"), Material.STONE)).setHardness(3.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
         GravititeOre = (new BlockFloating(NAMESPACE.id("gravitite_ore"), false)).setHardness(5.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
-        EnchantedGravitite = (new EnchantedGravititeBlock(NAMESPACE.id("enchanted_gravitite"), Block.IRON_BLOCK.textureId, true)).setHardness(5.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
+        EnchantedGravitite = (new BlockFloating(NAMESPACE.id("enchanted_gravitite"), true)).setHardness(5.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
         DungeonStone = (new DungeonBlock(NAMESPACE.id("dungeon_stone"))).setHardness(0.5F).setSoundGroup(Block.STONE_SOUND_GROUP);
         LightDungeonStone = (new DungeonBlock(NAMESPACE.id("light_dungeon_stone"))).setHardness(0.5F).setSoundGroup(Block.STONE_SOUND_GROUP).setLuminance(0.75F);
         LockedDungeonStone = (new DungeonBlock(NAMESPACE.id("locked_dungeon_stone"))).setHardness(-1.0F).setResistance(1000000.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
