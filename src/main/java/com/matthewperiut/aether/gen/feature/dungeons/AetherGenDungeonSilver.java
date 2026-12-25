@@ -8,6 +8,8 @@ import net.minecraft.world.World;
 
 import java.util.Random;
 
+import static com.matthewperiut.aether.block.TreasureChest.PlaceTreasureChest;
+
 public class AetherGenDungeonSilver extends AetherGenBuildings {
     private final int baseMeta1;
     private final int baseMeta2;
@@ -283,8 +285,7 @@ public class AetherGenDungeonSilver extends AetherGenBuildings {
             this.addHollowBox(world, random, i + 41, j - 2, k + 13, 4, 4, 4);
             x = i + 42 + random.nextInt(2);
             z = k + 14 + random.nextInt(2);
-            world.setBlockWithoutNotifyingNeighbors(x, y - 13, z + 1, AetherBlocks.TreasureChest.id, 3);
-            world.setBlockMetaWithoutNotifyingNeighbors(x, j - 1, z, 2);
+            PlaceTreasureChest(world, x, y - 13, z + 1, 2);
             return true;
         }
     }

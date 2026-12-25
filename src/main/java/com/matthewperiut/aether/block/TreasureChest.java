@@ -1,18 +1,22 @@
 package com.matthewperiut.aether.block;
 
 import com.matthewperiut.aether.blockentity.block.BlockEntityTreasureChest;
-import com.matthewperiut.aether.blockentity.container.ContainerTreasureChest;
 import com.matthewperiut.aether.item.AetherItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.gui.screen.container.GuiHelper;
+import net.modificationstation.stationapi.api.registry.ItemRegistry;
+import net.modificationstation.stationapi.api.tag.TagKey;
 import net.modificationstation.stationapi.api.template.block.TemplateChestBlock;
 import net.modificationstation.stationapi.api.util.Identifier;
 
+import java.util.List;
 import java.util.Random;
 
 import static com.matthewperiut.aether.Aether.NAMESPACE;
@@ -25,16 +29,13 @@ public class TreasureChest extends TemplateChestBlock {
     }
 
     public static void PlaceTreasureChest(World world, int x, int y, int z, int rarity) {
-        world.setBlock(x, y, z, AetherBlocks.TreasureChest.id);
-        world.setBlockMeta(x, y, z, 1 + rarity);
+        world.setBlockWithoutNotifyingNeighbors(x, y, z, AetherBlocks.TreasureChest.id);
+        world.setBlockMetaWithoutNotifyingNeighbors(x, y, z, 1 + rarity);
     }
 
     @Override
     public int getTextureId(final BlockView tileView, final int x, final int y, final int z, final int meta) {
-        if (meta == 1) {
-            return 62;
-        }
-        if (meta == 0) {
+        if (meta == 0 || meta == 1) {
             return 62;
         }
         final int i1 = tileView.getBlockId(x, y, z - 1);
@@ -42,9 +43,6 @@ public class TreasureChest extends TemplateChestBlock {
         final int k1 = tileView.getBlockId(x - 1, y, z);
         final int l1 = tileView.getBlockId(x + 1, y, z);
         byte byte0 = 3;
-        if (Block.BLOCKS_OPAQUE[i1] && !Block.BLOCKS_OPAQUE[j1]) {
-            byte0 = 3;
-        }
         if (Block.BLOCKS_OPAQUE[j1] && !Block.BLOCKS_OPAQUE[i1]) {
             byte0 = 2;
         }
@@ -59,10 +57,7 @@ public class TreasureChest extends TemplateChestBlock {
 
     @Override
     public int getTexture(final int side) {
-        if (side == 1) {
-            return 62;
-        }
-        if (side == 0) {
+        if (side == 0 || side == 1) {
             return 62;
         }
         if (side == 3) {
@@ -76,165 +71,33 @@ public class TreasureChest extends TemplateChestBlock {
         if (arg.getBlockMeta(i, j, k) == 0) super.onBreak(arg, i, j, k);
     }
 
-    private ItemStack getGoldLoot(final Random random) {
-        final int item = random.nextInt(8);
-        switch (item) {
-            case 0: {
-                return new ItemStack(AetherItems.IronBubble);
-            }
-            case 1: {
-                return new ItemStack(AetherItems.VampireBlade);
-            }
-            case 2: {
-                return new ItemStack(AetherItems.PigSlayer);
-            }
-            case 3: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.PhoenixHelm);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.PhoenixLegs);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.PhoenixBody);
-                }
-                break;
-            }
-            case 4: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.PhoenixBoots);
-                }
-                return new ItemStack(AetherItems.PhoenixGlove);
-            }
-            case 5: {
-                return new ItemStack(AetherItems.LifeShard);
-            }
-            case 6: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.GravititeHelmet);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.GravititePlatelegs);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.GravititeBodyplate);
-                }
-                break;
-            }
-            case 7: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.GravititeBoots);
-                }
-                return new ItemStack(AetherItems.GravititeGlove);
-            }
-        }
-        //return null;
-        return new ItemStack(AetherItems.ObsidianBody);
-    }
-
-    private ItemStack getSilverLoot(final Random random) {
-        final int item = random.nextInt(9);
-        switch (item) {
-            case 0: {
-                return new ItemStack(AetherItems.GummieSwet, random.nextInt(16));
-            }
-            case 1: {
-                return new ItemStack(AetherItems.SwordLightning);
-            }
-            case 2: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.AxeValkyrie);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.ShovelValkyrie);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.PickValkyrie);
-                }
-                break;
-            }
-            case 3: {
-                return new ItemStack(AetherItems.SwordHoly);
-            }
-            case 4: {
-                return new ItemStack(AetherItems.GoldenFeather);
-            }
-            case 5: {
-                return new ItemStack(AetherItems.RegenerationStone);
-            }
-            case 6: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.NeptuneHelmet);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.NeptuneLeggings);
-                }
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.NeptuneChestplate);
-                }
-                break;
-            }
-            case 7: {
-                if (random.nextBoolean()) {
-                    return new ItemStack(AetherItems.NeptuneBoots);
-                }
-                return new ItemStack(AetherItems.NeptuneGlove);
-            }
-            case 8: {
-                return new ItemStack(AetherItems.InvisibilityCloak);
-            }
-        }
-        return new ItemStack(AetherItems.ZanitePendant);
-    }
-
-    private ItemStack getBronzeLoot(final Random random) {
-        final int item = random.nextInt(8);
-        switch (item) {
-            case 0: {
-                return new ItemStack(AetherItems.GummieSwet, random.nextInt(8), random.nextInt(2));
-            }
-            case 1: {
-                return new ItemStack(AetherItems.PhoenixBow);
-            }
-            case 2: {
-                return new ItemStack(AetherItems.SwordFire);
-            }
-            case 3: {
-                return new ItemStack(AetherItems.HammerNotch);
-            }
-            case 4: {
-                return new ItemStack(AetherItems.LightningKnife, random.nextInt(16));
-            }
-            case 5: {
-                return new ItemStack(AetherItems.Lance);
-            }
-            case 6: {
-                return new ItemStack(AetherItems.AgilityCape);
-            }
-            case 7: {
-                return new ItemStack(AetherItems.CloudStaff);
-            }
-            default: {
-                return new ItemStack(AetherItems.Stick);
-            }
-        }
+    public ItemStack getLootFromTag(final Random random, String tag) {
+        TagKey<Item> LOOT = TagKey.of(
+                ItemRegistry.KEY,
+                NAMESPACE.id(tag)
+        );
+        List<Item> tagItems = ItemRegistry.INSTANCE.getOrCreateEntryList(LOOT)
+                .stream()
+                .map(entry -> entry.value())
+                .toList();
+        Item item = tagItems.get(random.nextInt(tagItems.size()));
+        return new ItemStack(item);
     }
 
     @Override
     public boolean onUse(final World level, final int x, final int y, final int z, final PlayerEntity player) {
-        final int meta = level.getBlockMeta(x, y, z);
-        BlockEntity tileEntity = level.getBlockEntity(x, y, z);
-        if (tileEntity instanceof BlockEntityTreasureChest treasureChest) {
+        if (level.getBlockEntity(x, y, z) instanceof BlockEntityTreasureChest treasureChest) {
+            final int meta = level.getBlockMeta(x, y, z);
             if (meta == 5) {
-                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
                 return true;
             }
             if (meta > 1 && !level.isRemote) {
-                ((BlockEntityTreasureChest) tileEntity).setRarity(meta - 1);
+                treasureChest.setRarity(meta - 1);
                 level.setBlockMeta(x, y, z, 1);
             }
             if (meta == 0) {
-                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new ContainerTreasureChest(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
                 return true;
             }
             if (level.isRemote) {
@@ -251,20 +114,37 @@ public class TreasureChest extends TemplateChestBlock {
                             break;
                         case 1:
                             for (int p = 0; p < 3 + rand.nextInt(3); ++p) {
-                                final ItemStack item = this.getBronzeLoot(rand);
+                                final ItemStack item = this.getLootFromTag(rand, "bronze_dungeon_loot");
+                                if (item.getItem() == AetherItems.GummieSwet) {
+                                    item.count = rand.nextInt(8);
+                                    item.setDamage(rand.nextInt(2));
+                                }
+                                if (item.getItem() == AetherItems.LightningKnife) {
+                                    item.count = rand.nextInt(16);
+                                }
                                 treasureChest.setStack(rand.nextInt(treasureChest.size()), item);
                             }
                             break;
                         case 2:
                             for (int p = 0; p < 3 + rand.nextInt(3); ++p) {
-                                final ItemStack item = this.getSilverLoot(rand);
+                                final ItemStack item = this.getLootFromTag(rand, "silver_dungeon_loot");
+                                if (item.getItem() == AetherItems.GummieSwet) {
+                                    item.count = rand.nextInt(16);
+                                }
                                 treasureChest.setStack(rand.nextInt(treasureChest.size()), item);
                             }
                             break;
                         case 3:
                             for (int p = 0; p < 3 + rand.nextInt(3); ++p) {
-                                final ItemStack item = this.getGoldLoot(rand);
+                                final ItemStack item = this.getLootFromTag(rand, "gold_dungeon_loot");
                                 treasureChest.setStack(rand.nextInt(treasureChest.size()), item);
+                            }
+                            break;
+                        case 4:
+                            for (int p = 0; p < 3 + rand.nextInt(3); ++p) {
+                                ItemStack item = this.getLootFromTag(rand, "custom_dungeon_loot");
+                                if (item != null)
+                                    treasureChest.setStack(rand.nextInt(treasureChest.size()), item);
                             }
                             break;
                     }

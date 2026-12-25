@@ -6,6 +6,8 @@ import net.minecraft.world.World;
 
 import java.util.Random;
 
+import static com.matthewperiut.aether.block.TreasureChest.PlaceTreasureChest;
+
 public class AetherGenDungeonBronze extends AetherGenBuildings {
     private int corridorMeta1;
     private int corridorMeta2;
@@ -50,7 +52,7 @@ public class AetherGenDungeonBronze extends AetherGenBuildings {
         int x2 = x + 7 + rand.nextInt(2);
         int y2 = y - 1;
         int z2 = z + 7 + rand.nextInt(2);
-        world.setBlockWithoutNotifyingNeighbors(x2, y2, z2, AetherBlocks.TreasureChest.id, 2);
+        PlaceTreasureChest(world, x2, y2, z2, 1);
         x2 = x + 20;
         y2 = y;
         z2 = z + 2;

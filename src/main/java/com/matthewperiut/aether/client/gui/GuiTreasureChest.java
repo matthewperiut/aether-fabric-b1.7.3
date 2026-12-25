@@ -8,7 +8,6 @@ import org.lwjgl.opengl.GL11;
 
 public class GuiTreasureChest extends HandledScreen {
     private final Inventory upperChestInventory;
-    private final Inventory lowerChestInventory;
     private final String name;
     private int inventoryRows;
 
@@ -16,8 +15,6 @@ public class GuiTreasureChest extends HandledScreen {
         super(new GenericContainerScreenHandler(iinventory, iinventory1));
         this.inventoryRows = 0;
         this.upperChestInventory = iinventory;
-        this.lowerChestInventory = iinventory1;
-        this.passEvents = false;
         final char c = '\u00de';
         final int i = c - 'l';
         this.inventoryRows = iinventory1.size() / 9;

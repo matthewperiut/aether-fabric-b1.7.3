@@ -8,6 +8,8 @@ import net.minecraft.world.gen.feature.Feature;
 
 import java.util.Random;
 
+import static com.matthewperiut.aether.block.TreasureChest.PlaceTreasureChest;
+
 public class AetherGenDungeon extends Feature {
 
     private int walls() {
@@ -119,7 +121,7 @@ public class AetherGenDungeon extends Feature {
                             } else if (l == wid + 5) {
                                 this.setBlock(world, random, x + a2, y + m, z + b, this.walls(), 2, this.ceilings(), 10);
                             } else if (l == wid + 4 && k2 == 0 && m == -2) {
-                                world.setBlockWithoutNotifyingNeighbors(x + a2, y + m, z + b, AetherBlocks.TreasureChest.id, 4);
+                                PlaceTreasureChest(world, x + a2, y + m, z + b, 3);
                             } else if (k2 == 3 || k2 == -3) {
                                 this.setBlock(world, random, x + a2, y + m, z + b, this.walls(), 2, this.ceilings(), 10);
                             } else {
