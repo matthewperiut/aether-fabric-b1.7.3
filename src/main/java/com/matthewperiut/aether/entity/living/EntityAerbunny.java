@@ -3,6 +3,8 @@ package com.matthewperiut.aether.entity.living;
 import com.matthewperiut.aether.block.UtilSkyroot;
 import com.matthewperiut.aether.mixin.access.EntityAccessor;
 import com.matthewperiut.aether.mixin.access.LivingEntityAccessor;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -280,8 +282,8 @@ public class EntityAerbunny extends EntityAetherAnimal implements MobSpawnDataPr
     }
 
     public void cloudPoop() {
-        double a = (double) (this.random.nextFloat() - 0.5F);
-        double c = (double) (this.random.nextFloat() - 0.5F);
+        double a = this.random.nextFloat() - 0.5F;
+        double c = this.random.nextFloat() - 0.5F;
         double d = this.x + a * 0.4000000059604645;
         double e = this.boundingBox.minY;
         double f = this.z + a * 0.4000000059604645;
@@ -346,15 +348,17 @@ public class EntityAerbunny extends EntityAetherAnimal implements MobSpawnDataPr
         }
 
         // b1.7.3 doesn't auto-send mount packets — notify clients
-        if (entityplayer instanceof ServerPlayerEntity spe) {
-            EntityVehicleSetS2CPacket mountPacket = new EntityVehicleSetS2CPacket(this, this.vehicle);
-            spe.networkHandler.sendPacket(mountPacket);
+        if (!(FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)) {
+            if (entityplayer instanceof ServerPlayerEntity spe) {
+                EntityVehicleSetS2CPacket mountPacket = new EntityVehicleSetS2CPacket(this, this.vehicle);
+                spe.networkHandler.sendPacket(mountPacket);
+            }
         }
 
         this.jumping = false;
         this.forwardSpeed = 0.0F;
         this.sidewaysSpeed = 0.0F;
-        this.setPath((Path) null);
+        this.setPath(null);
         this.velocityX = entityplayer.velocityX * 5.0;
         this.velocityY = entityplayer.velocityY / 2.0 + 0.5;
         this.velocityZ = entityplayer.velocityZ * 5.0;

@@ -6,7 +6,6 @@ import com.matthewperiut.aether.mixin.access.EntityAccessor;
 import com.matthewperiut.aether.mixin.access.LivingEntityAccessor;
 import com.matthewperiut.aether.network.AerbunnyJumpPacket;
 import com.matthewperiut.aether.network.MountInputPacket;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.modificationstation.stationapi.api.network.packet.MessagePacket;
 import net.modificationstation.stationapi.api.network.packet.PacketHelper;
@@ -36,13 +35,15 @@ public class ClientPlayerMountMixin {
             PacketHelper.send(packet);
 
             // Apply slow-fall and jump-boost physics locally (mirrors server Aerbunny.tickLiving)
-            if (!self.onGround) {
-                ((EntityAccessor) self).setFallDistance(0.0F);
-                self.velocityY += 0.05000000074505806;
-                if (self.velocityY < -0.22499999403953552 && jumping) {
-                    self.velocityY = 0.125;
-                    bunny.cloudPoop();
-                    bunny.puffiness = 1.15F;
+            if (self.world.isRemote) {
+                if (!self.onGround) {
+                    ((EntityAccessor) self).setFallDistance(0.0F);
+                    self.velocityY += 0.05000000074505806;
+                    if (self.velocityY < -0.22499999403953552 && jumping) {
+                        self.velocityY = 0.125;
+                        bunny.cloudPoop();
+                        bunny.puffiness = 1.15F;
+                    }
                 }
             }
         }
