@@ -1,7 +1,9 @@
 package com.matthewperiut.aether.item.misc;
 
 import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -9,19 +11,21 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.template.item.TemplateMusicDiscItem;
 import net.modificationstation.stationapi.api.util.Identifier;
 
+@SuppressWarnings("deprecation")
 public class ItemAetherRecord extends TemplateMusicDiscItem {
-    String jukeboxMessage;
+    public String jukeboxMessage;
 
-    public ItemAetherRecord(Identifier i, String s, String jukeboxMessage) {
-        super(i, s);
+    public ItemAetherRecord(Identifier identifier, String sound, String jukeboxMessage) {
+        super(identifier, sound);
         this.jukeboxMessage = jukeboxMessage;
     }
 
-    public boolean useOnBlock(ItemStack arg, PlayerEntity arg2, World arg3, int i, int j, int k, int l) {
-        boolean result = super.useOnBlock(arg, arg2, arg3, i, j, k, l);
-        if (FabricLoader.getInstance().getEnvironmentType().equals(EnvType.CLIENT)) {
+    @Environment(EnvType.CLIENT)
+    @Override
+    public boolean useOnBlock(ItemStack stack, PlayerEntity user, World world, int x, int y, int z, int side) {
+        if(world.getBlockState(x,y,z).isOf(Block.JUKEBOX)){
             ((Minecraft) FabricLoader.getInstance().getGameInstance()).inGameHud.setRecordPlayingOverlay(jukeboxMessage);
         }
-        return result;
+        return super.useOnBlock(stack, user, world, x, y, z, side);
     }
 }
